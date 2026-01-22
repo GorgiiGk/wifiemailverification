@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tr.title }}</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h1 { color: #333; margin-top: 0; }
+        .subtitle { color: #666; margin-bottom: 1.5rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.3rem; font-weight: bold; color: #555; }
+        input { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background: #007bff; color: white; border: none; padding: 1rem; width: 100%; border-radius: 5px; font-size: 1rem; cursor: pointer; margin-top: 0.5rem; }
+        button:hover { background: #0056b3; }
+        .error { background: #fff5f5; border-left: 4px solid #e74c3c; padding: 1rem; margin-bottom: 1rem; border-radius: 5px; }
+        .error h3 { color: #c0392b; margin-top: 0; }
+        .lang-selector { text-align: right; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lang-selector">
+            <label for="lang">{{ tr.lang_label }}:</label>
+            <select id="lang" onchange="window.location.href='/?lang='+this.value">
+                {% for code in available_langs %}
+                <option value="{{ code }}" {% if code==current_lang %}selected{% endif %}>{{ code|upper }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <h1>{{ tr.title }}</h1>
+        <p class="subtitle">{{ tr.subtitle }}</p>
+
+        {% if show_error %}
+        <div class="error">
+            <h3>{{ tr.error_title }}</h3>
+            <p>{{ tr.error_message }}</p>
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/login">
+            <input type="hidden" name="lang" value="{{ current_lang }}">
+            
+            <div class="form-group">
+                <label for="nombre">{{ tr.name_label }}</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            <div class="form-group">
+                <label for="apellido">{{ tr.surname_label }}</label>
+                <input type="text" id="apellido" name="apellido" required>
+            </div>
+            <div class="form-group">
+                <label for="email">{{ tr.email_label }}</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">{{ tr.password_label }}</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">{{ tr.submit_button }}</button>
+        </form>
+    </div>
+</body>
+</html>
